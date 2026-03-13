@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      background-color: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+    
+    .container {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: fade-in 1s ease-in-out;
+    }
+    
+    @keyframes fade-in {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+    
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #4CAF50;
+      padding-bottom: 10px;
+      margin-top: 25px;
+    }
+    
+    .result-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: center;
+      animation: slide-up 0.8s ease-in-out;
+    }
+    
+    .result-message {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    
+    .risk-low {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    
+    .risk-medium {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .risk-high {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+    
+    .scores-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .score-box {
+      background-color: #f8f9fa;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    
+    .score-label {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    
+    .score-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin-top: 5px;
+    }
+    
+    .agreement-indicator {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+    }
+    
+    .agreement-bar {
+      flex: 1;
+      height: 20px;
+      background-color: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 10px;
+    }
+    
+    .agreement-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, #45a049);
+      transition: width 0.5s ease;
+    }
+    
+    .reasoning-section {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 15px 0;
+    }
+    
+    .reasoning-title {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .reasoning-item {
+      padding: 8px;
+      margin: 5px 0;
+      background-color: white;
+      border-left: 3px solid #4CAF50;
+      border-radius: 3px;
+      font-size: 14px;
+      color: #555;
+    }
+    
+    .tips-section {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 20px 0;
+    }
+    
+    .tips-section h3 {
+      color: #2e7d32;
+      margin-top: 0;
+    }
+    
+    .tips-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .tips-list li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      color: #555;
+    }
+    
+    .tips-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #2e7d32;
+      font-weight: bold;
+    }
+    
+    .confidence-badge {
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    
+    .footer-note {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      margin-top: 30px;
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+    
+    @keyframes slide-up {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Diabetes Prediction Analysis Report</h1>
+    
+    <!-- Main Result Card -->
+    <div class="result-card {% if risk_level == 'Low Risk' %}risk-low{% elif risk_level == 'Medium Risk' %}risk-medium{% else %}risk-high{% endif %}">
+      <p style="font-size: 14px; margin: 0;">Assessment for {{ name }}</p>
+      <p class="result-message">{{ risk_level }}</p>
+      <p style="margin: 0; opacity: 0.9; font-size: 14px;">
+        {% if prediction == 0 %}
+          No Diabetes Detected
+        {% elif prediction == 1 %}
+          Pre-Diabetic Stage
+        {% else %}
+          Diabetes Detected
+        {% endif %}
+      </p>
+    </div>
+    
+    <!-- Score Analysis -->
+    <h2>Analysis Details</h2>
+    <div class="scores-section">
+      <div class="score-box">
+        <div class="score-label">ML Model Score</div>
+        <div class="score-value">{{ ml_score }}</div>
+      </div>
+      <div class="score-box">
+        <div class="score-label">Knowledge Agent Score</div>
+        <div class="score-value">{{ agent_score }}</div>
+      </div>
+    </div>
+    
+    <!-- Agreement Level -->
+    <div style="margin: 20px 0;">
+      <strong>System Agreement Level:</strong>
+      <div class="agreement-indicator">
+        <span style="font-size: 12px; color: #666;">{{ (agreement_level * 100)|int }}%</span>
+        <div class="agreement-bar">
+          <div class="agreement-fill" style="width: {{ agreement_level * 100 }}%"></div>
+        </div>
+        <span class="confidence-badge">Confidence: {{ (confidence * 100)|int }}%</span>
+      </div>
+    </div>
+    
+    <!-- Knowledge Agent Reasoning -->
+    <h2>Assessment Reasoning</h2>
+    <div class="reasoning-section">
+      <div class="reasoning-title">🔍 Knowledge Agent Analysis:</div>
+      {% for reason in reasoning %}
+        <div class="reasoning-item">{{ reason }}</div>
+      {% endfor %}
+    </div>
+    
+    <!-- Recommendations -->
+    <h2>Recommendations</h2>
+    
+    {% if prediction == 0 %}
+      <div class="tips-section">
+        <h3>Maintain Your Health</h3>
+        <p>Great news! Your assessment indicates a low diabetes risk. Keep maintaining these healthy habits:</p>
+        <ul class="tips-list">
+          <li>Continue regular physical activity (at least 150 mins/week)</li>
+          <li>Maintain a balanced diet with fruits and vegetables</li>
+          <li>Keep your BMI in the healthy range (18.5-25)</li>
+          <li>Get regular health check-ups annually</li>
+          <li>Manage stress through relaxation techniques</li>
+          <li>Avoid tobacco and excessive alcohol</li>
+        </ul>
+      </div>
+    
+    {% elif prediction == 1 %}
+      <div class="tips-section">
+        <h3>Prevent Progression to Diabetes</h3>
+        <p>You are in a pre-diabetic stage. Take action now to prevent diabetes development:</p>
+        <ul class="tips-list">
+          <li>Increase physical activity to at least 150 minutes per week</li>
+          <li>Reduce refined carbohydrates and sugar intake</li>
+          <li>Aim for gradual weight loss if overweight (5-10% reduction)</li>
+          <li>Monitor blood sugar levels regularly</li>
+          <li>Schedule appointments with your healthcare provider every 3-6 months</li>
+          <li>Consider working with a nutritionist or dietitian</li>
+          <li>Manage stress and improve sleep quality</li>
+        </ul>
+      </div>
+    
+    {% else %}
+      <div class="tips-section">
+        <h3>Diabetes Management Plan</h3>
+        <p>Your assessment indicates potential diabetes. Immediate medical consultation is recommended:</p>
+        <ul class="tips-list">
+          <li>Schedule an appointment with an endocrinologist or diabetes specialist</li>
+          <li>Get laboratory tests (A1C, fasting glucose) for confirmation</li>
+          <li>Follow prescribed medication regimen strictly</li>
+          <li>Monitor blood glucose levels as recommended by your doctor</li>
+          <li>Adopt a diabetes-friendly meal plan (work with a nutritionist)</li>
+          <li>Exercise regularly: 150 minutes moderate activity per week</li>
+          <li>Attend diabetes education classes</li>
+          <li>Regular health check-ups (quarterly minimum)</li>
+          <li>Manage related conditions (blood pressure, cholesterol)</li>
+        </ul>
+      </div>
+    {% endif %}
+    
+    <div class="footer-note">
+      <p>⚠️ <strong>Important Disclaimer:</strong> This assessment combines machine learning prediction with medical knowledge rules. It is NOT a medical diagnosis. Please consult with qualified healthcare professionals for accurate diagnosis and treatment. This tool is for informational purposes only.</p>
+    </div>
